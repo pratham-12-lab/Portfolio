@@ -1,0 +1,11 @@
+.app {
+  position: relative;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Disable animations when motion is off */
+.app[data-motion="false"] * {
+  animation: none !important;
+  transition: none !important;
+}

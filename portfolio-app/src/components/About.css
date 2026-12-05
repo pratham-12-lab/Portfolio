@@ -1,0 +1,124 @@
+.about {
+  background: var(--bg-secondary);
+}
+
+.about-content {
+  max-width: 900px;
+}
+
+.about-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 2rem;
+  line-height: 1.3;
+}
+
+.about-title .italic {
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+  color: var(--accent-blue);
+}
+
+.about-description {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  max-width: 800px;
+}
+
+.perspective-selector {
+  margin-bottom: 2rem;
+}
+
+.perspective-label {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.perspective-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.perspective-btn {
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.perspective-btn:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.perspective-btn.active {
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+  border-color: transparent;
+  color: var(--bg-primary);
+}
+
+.perspective-content {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 3rem;
+  margin-top: 2rem;
+}
+
+.perspective-icon {
+  color: var(--accent-blue);
+  margin-bottom: 1rem;
+}
+
+.perspective-title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.perspective-description {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.perspective-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.skill-tag {
+  padding: 0.5rem 1rem;
+  background: rgba(74, 158, 255, 0.1);
+  border: 1px solid rgba(74, 158, 255, 0.3);
+  border-radius: 50px;
+  font-size: 0.875rem;
+  color: var(--accent-blue);
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .perspective-content {
+    padding: 2rem;
+  }
+
+  .perspective-buttons {
+    flex-direction: column;
+  }
+
+  .perspective-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
