@@ -15,7 +15,14 @@
 .about-title .italic {
   font-style: italic;
   font-family: 'Playfair Display', serif;
-  color: var(--accent-blue);
+}
+
+.about-title .gradient-text {
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
 }
 
 .about-description {
@@ -27,7 +34,7 @@
 }
 
 .perspective-selector {
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 .perspective-label {
@@ -35,7 +42,8 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--text-muted);
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  font-weight: 600;
 }
 
 .perspective-buttons {
@@ -45,44 +53,235 @@
 }
 
 .perspective-btn {
-  padding: 0.75rem 1.5rem;
-  background: transparent;
+  padding: 0.875rem 2rem;
+  background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   border-radius: 50px;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.perspective-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.perspective-btn span {
+  position: relative;
+  z-index: 1;
 }
 
 .perspective-btn:hover {
   border-color: var(--accent-blue);
   color: var(--accent-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(74, 158, 255, 0.15);
 }
 
 .perspective-btn.active {
   background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
   border-color: transparent;
-  color: var(--bg-primary);
+  color: #fff;
+  box-shadow: 0 8px 25px rgba(74, 158, 255, 0.3);
+}
+
+/* Perspective Card Wrapper - For cursor tracking */
+.perspective-card-wrapper {
+  position: relative;
+  margin-top: 2rem;
+  perspective: 1500px;
+}
+
+/* Cursor Spotlight Effect */
+.cursor-spotlight {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(74, 158, 255, 0.15) 0%,
+    rgba(138, 100, 255, 0.08) 25%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+  z-index: 1;
+  filter: blur(30px);
 }
 
 .perspective-content {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: 20px;
   padding: 3rem;
-  margin-top: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  z-index: 2;
 }
 
+/* Animated Border Effect */
+.perspective-content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(74, 158, 255, 0.4) 25%,
+    rgba(138, 100, 255, 0.4) 50%,
+    rgba(74, 158, 255, 0.4) 75%,
+    transparent 100%
+  );
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: borderRotate 4s linear infinite;
+}
+
+.perspective-content:hover::before {
+  opacity: 1;
+}
+
+@keyframes borderRotate {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Corner Accents */
+.perspective-corner-tl,
+.perspective-corner-tr,
+.perspective-corner-bl,
+.perspective-corner-br {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--accent-blue);
+  opacity: 0.4;
+  transition: all 0.4s ease;
+}
+
+.perspective-corner-tl {
+  top: 20px;
+  left: 20px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.perspective-corner-tr {
+  top: 20px;
+  right: 20px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.perspective-corner-bl {
+  bottom: 20px;
+  left: 20px;
+  border-right: none;
+  border-top: none;
+}
+
+.perspective-corner-br {
+  bottom: 20px;
+  right: 20px;
+  border-left: none;
+  border-top: none;
+}
+
+.perspective-content:hover .perspective-corner-tl,
+.perspective-content:hover .perspective-corner-tr,
+.perspective-content:hover .perspective-corner-bl,
+.perspective-content:hover .perspective-corner-br {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.perspective-content:hover .perspective-corner-tl {
+  top: 15px;
+  left: 15px;
+}
+
+.perspective-content:hover .perspective-corner-tr {
+  top: 15px;
+  right: 15px;
+}
+
+.perspective-content:hover .perspective-corner-bl {
+  bottom: 15px;
+  left: 15px;
+}
+
+.perspective-content:hover .perspective-corner-br {
+  bottom: 15px;
+  right: 15px;
+}
+
+/* Icon Animation */
 .perspective-icon {
   color: var(--accent-blue);
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  display: inline-flex;
+  padding: 1rem;
+  background: rgba(74, 158, 255, 0.1);
+  border-radius: 16px;
+  border: 1px solid rgba(74, 158, 255, 0.2);
+  position: relative;
+  z-index: 3;
+  transition: all 0.4s ease;
+}
+
+.perspective-icon::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  border-radius: 18px;
+  opacity: 0;
+  filter: blur(10px);
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+
+.perspective-icon:hover::before {
+  opacity: 0.6;
 }
 
 .perspective-title {
   font-size: 2rem;
   margin-bottom: 1rem;
+  background: linear-gradient(135deg, #fff 0%, var(--accent-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  position: relative;
+  z-index: 3;
 }
 
 .perspective-description {
@@ -90,22 +289,82 @@
   color: var(--text-secondary);
   line-height: 1.8;
   margin-bottom: 2rem;
+  position: relative;
+  z-index: 3;
 }
 
 .perspective-skills {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+  position: relative;
+  z-index: 3;
 }
 
 .skill-tag {
-  padding: 0.5rem 1rem;
-  background: rgba(74, 158, 255, 0.1);
+  padding: 0.625rem 1.25rem;
+  background: rgba(74, 158, 255, 0.08);
   border: 1px solid rgba(74, 158, 255, 0.3);
   border-radius: 50px;
   font-size: 0.875rem;
   color: var(--accent-blue);
-  font-weight: 500;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-tag::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.skill-tag:hover {
+  border-color: var(--accent-blue);
+  box-shadow: 0 4px 12px rgba(74, 158, 255, 0.2);
+  color: #fff;
+}
+
+.skill-tag:hover::before {
+  opacity: 1;
+}
+
+/* Background Glow Effect */
+.perspective-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(
+    circle,
+    rgba(74, 158, 255, 0.1) 0%,
+    rgba(138, 100, 255, 0.05) 50%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(60px);
+  opacity: 0.5;
+  z-index: 0;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0.3;
+  }
 }
 
 @media (max-width: 768px) {
@@ -120,5 +379,24 @@
   .perspective-btn {
     width: 100%;
     text-align: center;
+  }
+
+  .cursor-spotlight {
+    display: none;
+  }
+
+  .perspective-corner-tl,
+  .perspective-corner-tr,
+  .perspective-corner-bl,
+  .perspective-corner-br {
+    display: none;
+  }
+
+  .perspective-title {
+    font-size: 1.75rem;
+  }
+
+  .perspective-description {
+    font-size: 1rem;
   }
 }
