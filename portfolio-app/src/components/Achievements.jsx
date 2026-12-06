@@ -1,8 +1,12 @@
 import { motion } from 'framer-motion';
+import { useState } from 'react';
 import { FaTrophy, FaAward, FaUsers, FaBullseye } from 'react-icons/fa';
 import './Achievements.css';
 
 const Achievements = ({ motionEnabled }) => {
+  const [hoveredCard, setHoveredCard] = useState(null);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+
   const achievements = [
     {
       icon: <FaTrophy />,
@@ -38,6 +42,15 @@ const Achievements = ({ motionEnabled }) => {
     }
   ];
 
+  const handleMouseMove = (e, index) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    setMousePosition({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top
+    });
+  };
+
   return (
     <section className="achievements section" id="achievements">
       <div className="container">
@@ -57,23 +70,55 @@ const Achievements = ({ motionEnabled }) => {
           {achievements.map((achievement, index) => (
             <motion.div
               key={index}
-              className={`achievement-card ${achievement.color}`}
-              initial={motionEnabled ? { opacity: 0, scale: 0.9 } : {}}
-              whileInView={motionEnabled ? { opacity: 1, scale: 1 } : {}}
+              className={`achievement-card ${achievement.color} ${hoveredCard === index ? 'hovered' : ''}`}
+              initial={motionEnabled ? { opacity: 0, scale: 0.9, rotateY: -15 } : {}}
+              whileInView={motionEnabled ? { opacity: 1, scale: 1, rotateY: 0 } : {}}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
+              whileHover={motionEnabled ? { 
+                scale: 1.05, 
+                rotateY: 5,
+                z: 50,
+                transition: { duration: 0.3 }
+              } : {}}
+              onMouseEnter={() => setHoveredCard(index)}
+              onMouseLeave={() => setHoveredCard(null)}
+              onMouseMove={(e) => handleMouseMove(e, index)}
             >
-              <div className="achievement-icon">
+              {/* Spotlight effect following cursor */}
+              {hoveredCard === index && (
+                <div 
+                  className="card-spotlight"
+                  style={{
+                    left: `${mousePosition.x}px`,
+                    top: `${mousePosition.y}px`,
+                  }}
+                />
+              )}
+
+              <motion.div 
+                className="achievement-icon"
+                whileHover={{ rotate: 360, scale: 1.2 }}
+                transition={{ duration: 0.5 }}
+              >
                 {achievement.icon}
-              </div>
+              </motion.div>
               
-              <div className="achievement-metric">
+              <motion.div 
+                className="achievement-metric"
+                initial={{ scale: 0 }}
+                whileInView={{ scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+              >
                 <div className="metric-number">{achievement.metric}</div>
                 <div className="metric-label">{achievement.metricLabel}</div>
-              </div>
+              </motion.div>
 
               <h3 className="achievement-title">{achievement.title}</h3>
               <p className="achievement-description">{achievement.description}</p>
+
+              {/* Decorative corner accent */}
+              <div className="card-corner-accent"></div>
             </motion.div>
           ))}
         </div>

@@ -1,9 +1,13 @@
 import { motion } from 'framer-motion';
+import { useState } from 'react';
 import { FaExternalLinkAlt, FaTrophy } from 'react-icons/fa';
 import images from '../config/images';
 import './Projects.css';
 
 const Projects = ({ motionEnabled }) => {
+  const [hoveredProject, setHoveredProject] = useState(null);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+
   const featuredProjects = [
     {
       id: 1,
@@ -55,6 +59,14 @@ const Projects = ({ motionEnabled }) => {
     }
   ];
 
+  const handleMouseMove = (e, index) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    setMousePosition({ x, y });
+  };
+
   return (
     <section className="projects section" id="projects">
       <div className="container">
@@ -75,12 +87,30 @@ const Projects = ({ motionEnabled }) => {
           {featuredProjects.map((project, index) => (
             <motion.div
               key={project.id}
-              className="project-card featured"
+              className={`project-card featured ${hoveredProject === index ? 'hovered' : ''}`}
               initial={motionEnabled ? { opacity: 0, y: 50 } : {}}
               whileInView={motionEnabled ? { opacity: 1, y: 0 } : {}}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
+              whileHover={motionEnabled ? { 
+                y: -10,
+                transition: { duration: 0.3 }
+              } : {}}
+              onMouseEnter={() => setHoveredProject(index)}
+              onMouseLeave={() => setHoveredProject(null)}
+              onMouseMove={(e) => handleMouseMove(e, index)}
             >
+              {/* Cursor spotlight */}
+              {hoveredProject === index && (
+                <div 
+                  className="project-spotlight"
+                  style={{
+                    left: `${mousePosition.x}px`,
+                    top: `${mousePosition.y}px`,
+                  }}
+                />
+              )}
+
               {/* Project Thumbnail */}
               <a 
                 href={project.liveUrl} 
@@ -88,38 +118,85 @@ const Projects = ({ motionEnabled }) => {
                 rel="noopener noreferrer"
                 className="project-thumbnail-link"
               >
-                <div className="project-thumbnail">
+                <motion.div 
+                  className="project-thumbnail"
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.4 }}
+                >
                   <img 
                     src={project.thumbnail} 
                     alt={project.title}
                   />
-                  <div className="thumbnail-overlay">
-                    <FaExternalLinkAlt size={32} />
+                  <motion.div 
+                    className="thumbnail-overlay"
+                    initial={{ opacity: 0 }}
+                    whileHover={{ opacity: 1 }}
+                  >
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      whileHover={{ scale: 1, rotate: 360 }}
+                      transition={{ duration: 0.5 }}
+                    >
+                      <FaExternalLinkAlt size={32} />
+                    </motion.div>
                     <span>View Live Demo</span>
-                  </div>
-                </div>
+                  </motion.div>
+                </motion.div>
               </a>
 
               <div className="project-content">
                 <div className="project-header">
-                  <span className="project-category">{project.category}</span>
+                  <motion.span 
+                    className="project-category"
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
+                  >
+                    {project.category}
+                  </motion.span>
                   {project.achievement && (
-                    <div className="project-achievement">
+                    <motion.div 
+                      className="project-achievement"
+                      initial={{ scale: 0, rotate: -180 }}
+                      whileInView={{ scale: 1, rotate: 0 }}
+                      transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                    >
                       <FaTrophy size={16} />
                       <span>{project.achievement}</span>
-                    </div>
+                    </motion.div>
                   )}
                 </div>
 
-                <h3 className="project-title">{project.title}</h3>
+                <motion.h3 
+                  className="project-title"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                >
+                  {project.title}
+                </motion.h3>
+                
                 <p className="project-subtitle">{project.subtitle}</p>
                 <p className="project-description">{project.description}</p>
 
                 <div className="project-tech">
                   {project.tech.map((tech, i) => (
-                    <span key={i} className="tech-tag">{tech}</span>
+                    <motion.span 
+                      key={i} 
+                      className="tech-tag"
+                      initial={{ scale: 0 }}
+                      whileInView={{ scale: 1 }}
+                      transition={{ duration: 0.3, delay: 0.4 + (index * 0.1) + (i * 0.05) }}
+                      whileHover={{ scale: 1.1, y: -2 }}
+                    >
+                      {tech}
+                    </motion.span>
                   ))}
                 </div>
+
+                {/* Decorative elements */}
+                <div className="project-deco-line"></div>
+                <div className="project-corner-accent"></div>
               </div>
             </motion.div>
           ))}

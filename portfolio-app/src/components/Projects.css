@@ -24,34 +24,62 @@
 .project-card {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: 20px;
   overflow: hidden;
-  transition: all 0.4s ease;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
+  transform-style: preserve-3d;
+  cursor: pointer;
 }
 
+/* Animated gradient border */
 .project-card::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s ease;
+  inset: 0;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 50%, var(--accent-cyan) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background-size: 200% 200%;
+  animation: projectBorderFlow 4s ease infinite;
   z-index: 1;
 }
 
-.project-card:hover::before {
-  transform: scaleX(1);
+@keyframes projectBorderFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.project-card.hovered::before {
+  opacity: 1;
+}
+
+/* Cursor spotlight */
+.project-spotlight {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74, 158, 255, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 2;
 }
 
 .project-card:hover {
-  border-color: rgba(74, 158, 255, 0.3);
-  transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border-color: rgba(74, 158, 255, 0.4);
+  transform: translateY(-10px) translateZ(30px);
+  box-shadow: 
+    0 25px 60px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(74, 158, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
 }
 
 .project-card.featured {
@@ -69,20 +97,57 @@
 .project-thumbnail {
   position: relative;
   width: 100%;
-  height: 400px;
+  height: 450px;
   background: rgba(0, 0, 0, 0.3);
   overflow: hidden;
+  z-index: 3;
 }
 
 .project-thumbnail img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: brightness(0.9);
 }
 
 .project-thumbnail-link:hover .project-thumbnail img {
-  transform: scale(1.05);
+  transform: scale(1.1);
+  filter: brightness(1.1);
+}
+
+.thumbnail-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 4;
+}
+
+.project-thumbnail-link:hover .thumbnail-overlay {
+  opacity: 1;
+}
+
+.thumbnail-overlay svg {
+  color: var(--accent-blue);
+  filter: drop-shadow(0 4px 20px currentColor);
+}
+
+.thumbnail-overlay span {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
 }
 
 .thumbnail-placeholder {
@@ -133,6 +198,47 @@
 
 .project-content {
   padding: 2.5rem;
+  position: relative;
+  z-index: 3;
+}
+
+/* Decorative line */
+.project-deco-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, var(--accent-purple) 50%, transparent 100%);
+  transform: scaleX(0);
+  transition: transform 0.6s ease;
+}
+
+.project-card:hover .project-deco-line {
+  transform: scaleX(1);
+}
+
+/* Corner accent */
+.project-corner-accent {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-bottom: 3px solid var(--accent-cyan);
+  border-right: 3px solid var(--accent-cyan);
+  opacity: 0.3;
+  transition: all 0.4s ease;
+  border-radius: 0 0 12px 0;
+  z-index: 3;
+}
+
+.project-card:hover .project-corner-accent {
+  opacity: 0.8;
+  width: 60px;
+  height: 60px;
+  bottom: 15px;
+  right: 15px;
 }
 
 .project-header {

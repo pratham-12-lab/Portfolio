@@ -23,6 +23,36 @@ const Hero = ({ motionEnabled }) => {
     show: { opacity: 1, scale: 1, transition: { duration: 1, delay: 0.3 } }
   };
 
+  // Letter animation variants
+  const letterAnimation = {
+    hidden: { opacity: 0, y: 50 },
+    show: (i) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        delay: i * 0.05,
+        duration: 0.5,
+        ease: [0.6, 0.01, 0.05, 0.95]
+      }
+    })
+  };
+
+  // Name title animation
+  const nameAnimation = {
+    hidden: { opacity: 0, x: -100 },
+    show: { 
+      opacity: 1, 
+      x: 0,
+      transition: {
+        duration: 1,
+        ease: [0.6, 0.01, 0.05, 0.95]
+      }
+    }
+  };
+
+  const firstName = "Pratham L";
+  const lastName = "Gaikwad";
+
   return (
     <section className="hero">
       {/* Top Left Tags */}
@@ -58,8 +88,45 @@ const Hero = ({ motionEnabled }) => {
           animate="show"
         >
           <div className="hero-name-title">
-            <span className="hero-first-name">Pratham L</span>
-            <span className="hero-last-name">Gaikwad</span>
+            <motion.span 
+              className="hero-first-name"
+              variants={motionEnabled ? nameAnimation : {}}
+              initial="hidden"
+              animate="show"
+            >
+              {firstName.split('').map((letter, index) => (
+                <motion.span
+                  key={index}
+                  custom={index}
+                  variants={motionEnabled ? letterAnimation : {}}
+                  initial="hidden"
+                  animate="show"
+                  className="hero-letter"
+                >
+                  {letter === ' ' ? '\u00A0' : letter}
+                </motion.span>
+              ))}
+            </motion.span>
+            <motion.span 
+              className="hero-last-name"
+              variants={motionEnabled ? nameAnimation : {}}
+              initial="hidden"
+              animate="show"
+              transition={{ delay: 0.3 }}
+            >
+              {lastName.split('').map((letter, index) => (
+                <motion.span
+                  key={index}
+                  custom={index + firstName.length}
+                  variants={motionEnabled ? letterAnimation : {}}
+                  initial="hidden"
+                  animate="show"
+                  className="hero-letter"
+                >
+                  {letter}
+                </motion.span>
+              ))}
+            </motion.span>
           </div>
 
           <div className="hero-bottom-content">

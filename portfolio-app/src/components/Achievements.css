@@ -12,33 +12,87 @@
 .achievement-card {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: 20px;
   padding: 2.5rem;
-  transition: all 0.4s ease;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  perspective: 1000px;
 }
 
+/* Animated gradient border on hover */
 .achievement-card::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s ease;
+  inset: 0;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 50%, var(--accent-blue) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background-size: 200% 200%;
+  animation: gradientRotate 3s ease infinite;
 }
 
-.achievement-card:hover::before {
-  transform: scaleX(1);
+@keyframes gradientRotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
+.achievement-card.hovered::before {
+  opacity: 1;
+}
+
+/* Cursor spotlight effect */
+.card-spotlight {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+/* Glass morphism effect on hover */
 .achievement-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(74, 158, 255, 0.1);
+  transform: translateY(-10px) translateZ(20px);
+}
+
+/* Corner accent decoration */
+.card-corner-accent {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  border-color: currentColor;
+  opacity: 0.2;
+  transition: all 0.3s ease;
+  border-radius: 0 10px 0 0;
+}
+
+.achievement-card:hover .card-corner-accent {
+  opacity: 0.6;
+  width: 50px;
+  height: 50px;
+  top: 10px;
+  right: 10px;
 }
 
 .achievement-card.gold {
@@ -74,27 +128,38 @@
 }
 
 .achievement-icon {
-  width: 64px;
-  height: 64px;
+  width: 70px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 1.5rem;
   background: rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
+  border-radius: 16px;
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.achievement-card:hover .achievement-icon {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 .achievement-icon svg {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
 }
 
 .achievement-metric {
   margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 2;
 }
 
 .metric-number {
-  font-size: 3rem;
+  font-size: 3.5rem;
   font-weight: 700;
   background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
   -webkit-background-clip: text;
@@ -102,6 +167,12 @@
   background-clip: text;
   line-height: 1;
   margin-bottom: 0.5rem;
+  text-shadow: 0 4px 20px rgba(74, 158, 255, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.achievement-card:hover .metric-number {
+  transform: scale(1.1);
 }
 
 .metric-label {
@@ -115,12 +186,21 @@
   font-size: 1.5rem;
   margin-bottom: 1rem;
   color: var(--text-primary);
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.achievement-card:hover .achievement-title {
+  color: var(--accent-blue);
 }
 
 .achievement-description {
   font-size: 1rem;
   color: var(--text-secondary);
   line-height: 1.6;
+  position: relative;
+  z-index: 2;
 }
 
 .achievements-quote {

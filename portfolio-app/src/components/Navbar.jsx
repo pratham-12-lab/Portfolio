@@ -4,6 +4,8 @@ import './Navbar.css';
 
 const Navbar = ({ motionEnabled }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  
+  const resumeUrl = import.meta.env.VITE_RESUME_URL;
 
   const navItems = [
     { label: 'Work', href: '#projects' },
@@ -38,13 +40,23 @@ const Navbar = ({ motionEnabled }) => {
           ))}
         </div>
 
-        {/* CTA Button */}
-        <a href="#contact" className="navbar-cta">
-          Let's Talk
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M1 15L15 1M15 1H1M15 1V15" stroke="currentColor" strokeWidth="2"/>
-          </svg>
-        </a>
+        {/* Resume & CTA Buttons */}
+        <div className="navbar-actions">
+          <a 
+            href={resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="navbar-resume"
+          >
+            Resume
+          </a>
+          <a href="#contact" className="navbar-cta">
+            Let's Talk
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M1 15L15 1M15 1H1M15 1V15" stroke="currentColor" strokeWidth="2"/>
+            </svg>
+          </a>
+        </div>
 
         {/* Mobile Menu Toggle */}
         <button 
@@ -70,6 +82,15 @@ const Navbar = ({ motionEnabled }) => {
             {item.label}
           </a>
         ))}
+        <a 
+          href={resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="navbar-mobile-link"
+          onClick={() => setIsMenuOpen(false)}
+        >
+          Resume
+        </a>
         <a 
           href="#contact" 
           className="navbar-mobile-cta"

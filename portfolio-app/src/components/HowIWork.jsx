@@ -4,6 +4,8 @@ import './HowIWork.css';
 
 const HowIWork = ({ motionEnabled }) => {
   const [activeTab, setActiveTab] = useState('fullstack');
+  const [hoveredStep, setHoveredStep] = useState(null);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   const disciplines = {
     fullstack: {
@@ -38,6 +40,15 @@ const HowIWork = ({ motionEnabled }) => {
     }
   };
 
+  const handleMouseMove = (e, index) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    setMousePosition({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top
+    });
+  };
+
   return (
     <section className="how-i-work section" id="how-i-work">
       <div className="container">
@@ -55,13 +66,15 @@ const HowIWork = ({ motionEnabled }) => {
 
         <div className="discipline-tabs">
           {Object.keys(disciplines).map((key) => (
-            <button
+            <motion.button
               key={key}
               className={`tab-btn ${activeTab === key ? 'active' : ''}`}
               onClick={() => setActiveTab(key)}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               {disciplines[key].title}
-            </button>
+            </motion.button>
           ))}
         </div>
 
@@ -76,14 +89,55 @@ const HowIWork = ({ motionEnabled }) => {
             {disciplines[activeTab].steps.map((step, index) => (
               <motion.div
                 key={index}
-                className="step-card"
+                className={`step-card ${hoveredStep === index ? 'hovered' : ''}`}
                 initial={motionEnabled ? { opacity: 0, x: -20 } : {}}
                 animate={motionEnabled ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
+                whileHover={motionEnabled ? { 
+                  scale: 1.03,
+                  rotateX: 5,
+                  z: 50,
+                  transition: { duration: 0.3 }
+                } : {}}
+                onMouseEnter={() => setHoveredStep(index)}
+                onMouseLeave={() => setHoveredStep(null)}
+                onMouseMove={(e) => handleMouseMove(e, index)}
               >
-                <div className="step-number">{(index + 1).toString().padStart(2, '0')}</div>
+                {/* Spotlight effect */}
+                {hoveredStep === index && (
+                  <div 
+                    className="step-spotlight"
+                    style={{
+                      left: `${mousePosition.x}px`,
+                      top: `${mousePosition.y}px`,
+                    }}
+                  />
+                )}
+
+                <motion.div 
+                  className="step-number"
+                  initial={{ scale: 0, rotate: -180 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
+                >
+                  {(index + 1).toString().padStart(2, '0')}
+                </motion.div>
+                
                 <h4 className="step-phase">{step.phase}</h4>
                 <p className="step-description">{step.description}</p>
+
+                {/* Progress bar decoration */}
+                <div className="step-progress-bar">
+                  <motion.div 
+                    className="step-progress-fill"
+                    initial={{ width: 0 }}
+                    whileInView={{ width: '100%' }}
+                    transition={{ duration: 0.8, delay: index * 0.1 }}
+                  />
+                </div>
+
+                {/* Corner decoration */}
+                <div className="step-corner-deco"></div>
               </motion.div>
             ))}
           </div>

@@ -63,6 +63,32 @@
   width: 100%;
 }
 
+/* Resume & CTA Actions Container */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar-resume {
+  padding: 0.75rem 1.5rem;
+  background: rgba(139, 92, 76, 0.2);
+  border: 1px solid rgba(139, 92, 76, 0.4);
+  border-radius: 50px;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.navbar-resume:hover {
+  background: rgba(139, 92, 76, 0.3);
+  border-color: rgba(139, 92, 76, 0.6);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 92, 76, 0.2);
+}
+
 .navbar-cta {
   display: flex;
   align-items: center;
@@ -153,7 +179,7 @@
     display: none;
   }
 
-  .navbar-cta {
+  .navbar-actions {
     display: none;
   }
 
