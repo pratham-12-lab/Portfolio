@@ -216,11 +216,6 @@
   justify-content: center;
   margin-left: auto;
 }
-  background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
 
 /* Tagline & CTAs - Now in left column */
 .hero-bottom-content {
@@ -238,7 +233,6 @@
   color: var(--text-secondary);
   max-width: 600px;
   margin-bottom: 1.5rem;
-}
 }
 
 .hero-cta-group {
